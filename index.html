@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kyokatar的VIP网页</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 全局样式 */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            /* 使用CSS变量存储颜色和图片路径，便于统一管理 */
+            --primary-color: #070606;
+            --accent-color: #e0d648;
+            --hover-color: #53e99e;
+            --link-color: #d88d38;
+            --link-hover: #007BFF;
+            --border-color: #008075;
+            
+            /* 重写背景图片为本地路径，添加渐变叠加增强文字可读性 */
+            background-color: #1a1a1a;
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)),
+                url('./images/background-main.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        /* 导航栏样式优化 */
+        .navbar {
+            display: flex;
+            background-color: var(--primary-color);
+            padding: 1rem;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar a {
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            margin: 0 0.5rem;
+            text-align: center;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .navbar a:hover {
+            background-color: var(--hover-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(83, 233, 158, 0.4);
+        }
+
+        /* 容器样式 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* 页面标题 */
+        .page-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-title h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            color: var(--accent-color);
+        }
+
+        /* 目录样式优化 */
+        .directory {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .directory-item {
+            width: 100%;
+            max-width: 300px;
+            border: 4px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem 1rem;
+            text-align: center;
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('./images/background-card.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 卡片悬停效果 */
+        .directory-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(83, 233, 158, 0.2), transparent);
+            transition: all 0.7s ease;
+        }
+
+        .directory-item:hover::before {
+            left: 100%;
+        }
+
+        .directory-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            border-color: var(--hover-color);
+        }
+
+        .directory-item a {
+            text-decoration: none;
+            color: var(--link-color);
+            font-weight: bold;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            display: block;
+            transition: color 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .directory-item a:hover {
+            color: var(--link-hover);
+        }
+
+        /* 游戏描述文本 */
+        .game-description {
+            margin-top: 1rem;
+            color: #f0f0f0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* 底部声明样式 */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+            color: #ccc;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+            
+            .navbar a {
+                margin: 0.3rem;
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .directory {
+                gap: 1.5rem;
+            }
+            
+            .directory-item {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="navbar">
+        <a href="#home">首页</a>
+        <a href="#about">关于</a>
+        <a href="#games">游戏推荐</a>
+        <a href="#contact">联系</a>
+    </div>
+
+    <div class="container">
+        <!-- 页面标题 -->
+        <div class="page-title" id="home">
+            <h1>kyokatar的VIP游戏推荐</h1>
+        </div>
+
+        <!-- 目录 -->
+        <div class="directory" id="games">
+            <div class="directory-item">
+                <a href="https://www.yuanshen.com/#/">南区必玩项</a>
+                <p class="game-description">《原神》- 开放世界冒险游戏，精美的画面和丰富的剧情任务</p>
+            </div>
+            <div class="directory-item">
+                <a href="https://hyrz.qq.com/main.shtml">千恋万花</a>
+                <p class="game-description">恋爱冒险游戏，精彩的故事情节和独特的角色设定</p>
+            </div>
+            <div class="directory-item">
+                <a href="https://gp.qq.com/cp/a20190617version/cg9pc.html">三国杀</a>
+                <p class="game-description">经典桌游改编，策略性强，支持多人在线对战</p>
+            </div>
+            <div class="directory-item">
+                <a href="https://baike.baidu.com/item/GALgame/423361">旮旯game</a>
+                <p class="game-description">恋爱冒险游戏类型介绍，包含多种经典作品推荐</p>
+            </div>
+        </div>
+
+        <!-- 关于部分 -->
+        <div id="about" style="margin: 3rem 0; padding: 2rem; background: rgba(0,0,0,0.5); border-radius: 8px;">
+            <h2 style="color: var(--accent-color); margin-bottom: 1rem;">关于本页面</h2>
+            <p>本页面为kyokatar的VIP专属游戏推荐页面，汇集了各类精选游戏资源，为您提供优质的游戏体验参考。</p>
+        </div>
+    </div>
+
+    <!-- 底部声明 -->
+    <div class="footer">
+        <p>特别声明:网页最终解释权归Kyokatar所有!</p>
+        <p style="margin-top: 1rem;">© 2023 kyokatar VIP 网页</p>
+    </div>
+</body>
+</html>
