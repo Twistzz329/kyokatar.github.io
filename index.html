@@ -59,13 +59,57 @@
             border-radius: 4px;
             transition: all 0.3s ease;
             font-weight: 500;
+            /* 导航背景图基础样式 */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            overflow: hidden;
+            min-width: 100px;
+        }
+
+        /* 每个导航项的独特背景图 */
+        .navbar a[href="#home"] {
+            background-image: url('./images/nav-home.jpg');
+        }
+        
+        .navbar a[href="#about"] {
+            background-image: url('./images/nav-about.jpg');
+        }
+        
+        .navbar a[href="#games"] {
+            background-image: url('./images/nav-games.jpg');
+        }
+        
+        .navbar a[href="#contact"] {
+            background-image: url('./images/nav-contact.jpg');
+        }
+
+        /* 导航文字遮罩层，确保文字清晰可见 */
+        .navbar a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+            transition: background-color 0.3s ease;
+        }
+        
+        .navbar a span {
+            position: relative;
+            z-index: 1;
         }
 
         .navbar a:hover {
-            background-color: var(--hover-color);
-            color: var(--primary-color);
             transform: translateY(-2px);
             box-shadow: 0 4px 8px rgba(83, 233, 158, 0.4);
+        }
+        
+        .navbar a:hover::before {
+            background-color: rgba(0, 0, 0, 0.3);
         }
 
         /* 容器样式 */
@@ -195,10 +239,10 @@
 <body>
     <!-- 导航栏 -->
     <div class="navbar">
-        <a href="#home">首页</a>
-        <a href="#about">关于</a>
-        <a href="#games">游戏推荐</a>
-        <a href="#contact">联系</a>
+        <a href="#home"><span>首页</span></a>
+        <a href="#about"><span>关于</span></a>
+        <a href="#games"><span>游戏推荐</span></a>
+        <a href="#contact"><span>联系</span></a>
     </div>
 
     <div class="container">
@@ -211,33 +255,39 @@
         <div class="directory" id="games">
             <div class="directory-item">
                 <a href="https://www.yuanshen.com/#/">南区必玩项</a>
-                <p class="game-description">《原神》- 开放世界冒险游戏，精美的画面和丰富的剧情任务</p>
+                <p class="game-description">v50解锁全英雄</p>
             </div>
             <div class="directory-item">
                 <a href="https://hyrz.qq.com/main.shtml">千恋万花</a>
-                <p class="game-description">恋爱冒险游戏，精彩的故事情节和独特的角色设定</p>
+                <p class="game-description">彩虹糖</p>
             </div>
             <div class="directory-item">
                 <a href="https://gp.qq.com/cp/a20190617version/cg9pc.html">三国杀</a>
-                <p class="game-description">经典桌游改编，策略性强，支持多人在线对战</p>
+                <p class="game-description">常年霸占steam好评如潮榜榜首</p>
             </div>
             <div class="directory-item">
                 <a href="https://baike.baidu.com/item/GALgame/423361">旮旯game</a>
-                <p class="game-description">恋爱冒险游戏类型介绍，包含多种经典作品推荐</p>
+                <p class="game-description">二次元福音</p>
             </div>
         </div>
 
         <!-- 关于部分 -->
         <div id="about" style="margin: 3rem 0; padding: 2rem; background: rgba(0,0,0,0.5); border-radius: 8px;">
             <h2 style="color: var(--accent-color); margin-bottom: 1rem;">关于本页面</h2>
-            <p>本页面为kyokatar的VIP专属游戏推荐页面，汇集了各类精选游戏资源，为您提供优质的游戏体验参考。</p>
+            <p>本页面为kyokatar的VIP专属游戏推荐页面......</p>
+        </div>
+
+        <!-- 联系部分 -->
+        <div id="contact" style="margin: 3rem 0; padding: 2rem; background: rgba(0,0,0,0.5); border-radius: 8px;">
+            <h2 style="color: var(--accent-color); margin-bottom: 1rem;">联系我们</h2>
+            <p>如果您有任何问题或建议，请随时联系我们，我们将尽快回复您。</p>
         </div>
     </div>
 
     <!-- 底部声明 -->
     <div class="footer">
         <p>特别声明:网页最终解释权归Kyokatar所有!</p>
-        <p style="margin-top: 1rem;">© 2023 kyokatar VIP 网页</p>
+        <p style="margin-top: 1rem;">© 2025 kyokatar VIP 网页</p>
     </div>
 </body>
 </html>
